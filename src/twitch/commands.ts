@@ -25,15 +25,16 @@ export async function handleChatMessage(
   event: EventSubChannelChatMessageEvent,
   reply: (text: string) => Promise<void>,
 ): Promise<void> {
-  if (event.messageText[0] !== "!") {
-    return;
-  }
-
+  // if (event.messageText[0] !== "!") {
+  //   return;
+  // }
   const [command, arg] = event.messageText.trim().split(/\s+/);
   switch (command?.toLowerCase()) {
     case "!dog":
       return dog(event, arg, reply);
     case "!woof":
+      return woof(event, arg);
+    case "w":
       return woof(event, arg);
   }
 }
