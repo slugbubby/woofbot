@@ -26,6 +26,11 @@ app.get("/health", async (c) => {
 
 app.route("/overlay", overlayRoutes);
 
+// no-cache so the overlay picks up edited sounds without a cache refresh
+app.use("/sounds/*", async (c, next) => {
+  await next();
+  c.header("Cache-Control", "no-cache");
+});
 app.use("/sounds/*", serveStatic({ root: "./public" }));
 
 app.route("/auth/twitch", twitchAuthRoutes);

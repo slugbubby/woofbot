@@ -5,7 +5,14 @@ import { streamSSE } from "hono/streaming";
 import { onOverlayEvent } from "./events.js";
 
 export const overlayRoutes = new Hono()
-  .get("/", serveStatic({ path: "./client/overlay.html" }))
+  .get(
+    "/",
+    async (c, next) => {
+      await next();
+      c.header("Cache-Control", "no-cache");
+    },
+    serveStatic({ path: "./client/overlay.html" }),
+  )
 
   .get("/events", (c) => {
     return streamSSE(c, async (stream) => {

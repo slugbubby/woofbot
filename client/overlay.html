@@ -52,7 +52,8 @@
       events.addEventListener("woof", (e) => {
         const { user, sound } = JSON.parse(e.data);
         debugNote(`${user} woof`);
-        new Audio(`/sounds/${encodeURIComponent(sound)}.mp3`)
+        // unique URL per play so the browser never reuses a stale cached sound
+        new Audio(`/sounds/${encodeURIComponent(sound)}.mp3?t=${Date.now()}`)
           .play()
           .catch((err) => debugNote(`Woof failed: ${err.message}`));
       });
